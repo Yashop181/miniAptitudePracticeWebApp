@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aptitude Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Aptitude Practice</h1>
+
+    <!-- Percentage Section -->
+    <div class="section">
+      <div class="section-header">Percentage</div>
+      <div class="section-content">
+        <div class="question">
+          <label>Find %: Value / Total × 100</label><br>
+          <input type="number" id="value" placeholder="Enter Value">
+          <input type="number" id="total" placeholder="Enter Total">
+          <button onclick="calculatePercentage()">Calculate</button>
+          <div class="answer" id="percentageAnswer"></div>
+        </div>
+            <div class="question">
+      <label>What is X% of Y?</label><br>
+      <input type="number" id="percentX" placeholder="Enter % (X)">
+      <input type="number" id="ofY" placeholder="Enter Number (Y)">
+      <button onclick="calculatePercentOf()">Calculate</button>
+      <div class="answer" id="percentOfAnswer"></div>
+    </div>
+    <!-- X is what % of Y Question -->
+<div class="question">
+  <label>X is what % of Y?</label><br>
+  <input type="number" id="partX" placeholder="Enter X (part)">
+  <input type="number" id="wholeY" placeholder="Enter Y (whole)">
+  <button onclick="calculateWhatPercent()">Calculate</button>
+  <div class="answer" id="whatPercentAnswer"></div>
+</div>
+
+      </div>
+    </div>
+
+    <!-- Profit & Loss Section -->
+    <div class="section">
+      <div class="section-header">Profit & Loss</div>
+      <div class="section-content">
+        <div class="question">
+          <label>Profit % = (Profit / Cost Price) × 100</label><br>
+          <input type="number" id="cp" placeholder="Enter Cost Price">
+          <input type="number" id="sp" placeholder="Enter Selling Price">
+          <button onclick="calculateProfitLoss()">Calculate</button>
+          <div class="answer" id="profitLossAnswer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simple Interest Section -->
+    <div class="section">
+      <div class="section-header">Simple Interest</div>
+      <div class="section-content">
+        <div class="question">
+          <label>SI = (P × R × T) / 100</label><br>
+          <input type="number" id="p" placeholder="Enter Principal (P)">
+          <input type="number" id="r" placeholder="Enter Rate % (R)">
+          <input type="number" id="t" placeholder="Enter Time (T in years)">
+          <button onclick="calculateSI()">Calculate</button>
+          <div class="answer" id="siAnswer"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Speed, Distance, Time Section -->
+<button class="collapsible">Speed, Distance, Time</button>
+<div class="content">
+  <h3>Formulas</h3>
+  <ul>
+    <li><b>Speed</b> = Distance ÷ Time</li>
+    <li><b>Distance</b> = Speed × Time</li>
+    <li><b>Time</b> = Distance ÷ Speed</li>
+  </ul>
+
+  <h3>Calculator</h3>
+
+  <!-- Select Calculation Type -->
+  <label for="sdt-type">Choose Calculation:</label>
+  <select id="sdt-type" onchange="toggleSDTFields()">
+    <option value="speed">Find Speed</option>
+    <option value="distance">Find Distance</option>
+    <option value="time">Find Time</option>
+  </select>
+
+  <!-- Input Fields -->
+  <div id="sdt-inputs">
+    <div id="speed-inputs">
+      <label for="distance">Distance (km):</label>
+      <input type="number" id="distance" placeholder="Enter distance">
+      <label for="time">Time (hours):</label>
+      <input type="number" id="time" placeholder="Enter time">
+    </div>
+
+    <div id="distance-inputs" style="display:none;">
+      <label for="speed">Speed (km/hr):</label>
+      <input type="number" id="speed" placeholder="Enter speed">
+      <label for="time2">Time (hours):</label>
+      <input type="number" id="time2" placeholder="Enter time">
+    </div>
+
+    <div id="time-inputs" style="display:none;">
+      <label for="distance2">Distance (km):</label>
+      <input type="number" id="distance2" placeholder="Enter distance">
+      <label for="speed2">Speed (km/hr):</label>
+      <input type="number" id="speed2" placeholder="Enter speed">
+    </div>
+  </div>
+
+  <button onclick="calculateSDT()">Calculate</button>
+  <p id="sdt-result"></p>
+</div>
+
+<hr style="width: 10; height: 10px; background-color: red;">
+<!-- Boats & Streams Section -->
+<button class="collapsible">Boats & Streams</button>
+<div class="content">
+  <h3>Formulas</h3>
+  <ul>
+    <li><b>Downstream Speed</b> = Boat Speed + Stream Speed</li>
+    <li><b>Upstream Speed</b> = Boat Speed - Stream Speed</li>
+    <li><b>Boat Speed</b> = (Downstream Speed + Upstream Speed) ÷ 2</li>
+    <li><b>Stream Speed</b> = (Downstream Speed - Upstream Speed) ÷ 2</li>
+  </ul>
+
+  <h3>Calculator</h3>
+
+  <!-- Select Calculation Type -->
+  <label for="boats-type">Choose Calculation:</label>
+  <select id="boats-type" onchange="toggleBoatsFields()">
+    <option value="down">Find Downstream Speed</option>
+    <option value="up">Find Upstream Speed</option>
+    <option value="boat">Find Boat Speed</option>
+    <option value="stream">Find Stream Speed</option>
+  </select>
+
+  <!-- Input Fields -->
+  <div id="boats-inputs">
+    <div id="down-inputs">
+      <label for="boatSpeed1">Boat Speed (km/hr):</label>
+      <input type="number" id="boatSpeed1" placeholder="Enter boat speed">
+      <label for="streamSpeed1">Stream Speed (km/hr):</label>
+      <input type="number" id="streamSpeed1" placeholder="Enter stream speed">
+    </div>
+
+    <div id="up-inputs" style="display:none;">
+      <label for="boatSpeed2">Boat Speed (km/hr):</label>
+      <input type="number" id="boatSpeed2" placeholder="Enter boat speed">
+      <label for="streamSpeed2">Stream Speed (km/hr):</label>
+      <input type="number" id="streamSpeed2" placeholder="Enter stream speed">
+    </div>
+
+    <div id="boat-inputs" style="display:none;">
+      <label for="downSpeed1">Downstream Speed (km/hr):</label>
+      <input type="number" id="downSpeed1" placeholder="Enter downstream speed">
+      <label for="upSpeed1">Upstream Speed (km/hr):</label>
+      <input type="number" id="upSpeed1" placeholder="Enter upstream speed">
+    </div>
+
+    <div id="stream-inputs" style="display:none;">
+      <label for="downSpeed2">Downstream Speed (km/hr):</label>
+      <input type="number" id="downSpeed2" placeholder="Enter downstream speed">
+      <label for="upSpeed2">Upstream Speed (km/hr):</label>
+      <input type="number" id="upSpeed2" placeholder="Enter upstream speed">
+    </div>
+  </div>
+
+  <button onclick="calculateBoats()">Calculate</button>
+  <p id="boats-result"></p>
+</div>
+  </div>
+
+  <!-- Footer -->
+<footer class="app-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="left">
+      Made with <span class="heart" aria-hidden="true">♥</span> by <strong>Yash</strong>
+      <span class="sep">•</span>
+      <span class="year" id="footerYear"></span>
+    </div>
+
+    <div class="right">
+      <span class="status"><span class="dot" aria-hidden="true"></span> Still in development</span>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
